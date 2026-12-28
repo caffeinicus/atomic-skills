@@ -1,15 +1,18 @@
 {
   "name": "atomic-skills",
-  "owner": { "name": "caffeinicus" },
+  "owner": { "name": "caffeinicus", "url": "https://caffeinicus.com" },
   "metadata": {
-    "description": "Single-responsibility skills for marketing and development workflows",
+    "description": "Optimize your skills to make them more reusable and cheaper",
     "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "atomic-skills",
-      "description": "Atomic, chainable skills: each does one job, declares its inputs and outputs, and hands off through files an orchestrator can route",
-      "source": "./"
+      "description": "Optimize your skills to make them more reusable and cheaper. Atomic, chainable skills: each does one job, declares its inputs and outputs, and hands off through files an orchestrator can route.",
+      "source": "./",
+      "homepage": "https://caffeinicus.com",
+      "repository": "https://github.com/caffeinicus/atomic-skills",
+      "license": "MIT"
     }
   ]
 }
