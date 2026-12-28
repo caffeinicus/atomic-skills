@@ -1,6 +1,7 @@
 {
   "generated": "by scripts/build-catalog.mjs — do not edit",
   "artifacts": {
+    "skill-split-plan": "atomic-plan-skill-split",
     "product": "ctx-capture-product",
     "diff-risks": "dev-scan-diff-risks",
     "commit-message": "dev-write-commit-message",
@@ -9,6 +10,15 @@
     "run-log": "orchestrate"
   },
   "skills": [
+    {
+      "name": "atomic-plan-skill-split",
+      "domain": "atomic",
+      "version": "0.1.0",
+      "description": "When the user wants to break a big, do-everything skill into smaller single-responsibility skills: 'this skill does too much', 'atomize this skill', 'split up my SKILL.md'. Works on skills from any domain. Writes a split plan and changes no skill files; drafting the new skills is a separate step.",
+      "inputs": [],
+      "output": "skill-split-plan",
+      "live": "repo files"
+    },
     {
       "name": "ctx-capture-product",
       "domain": "ctx",
