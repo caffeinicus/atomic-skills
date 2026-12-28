@@ -1,10 +1,10 @@
 ---
 name: atomic-plan-skill-split
-description: "When the user wants to break a big, do-everything skill into smaller single-responsibility skills: 'this skill does too much', 'atomize this skill', 'split up my SKILL.md'. Works on skills from any domain. Writes a split plan and changes no skill files; drafting the new skills is a separate step."
+description: "When the user wants to break a big, do-everything skill into smaller single-responsibility skills: 'this skill does too much', 'atomize this skill', 'split up my SKILL.md'. Works on skills from any domain. Writes a split plan and changes no skill files. To grade a skill first see atomic-score-skill-atomicity; to write the new skills see atomic-draft-skill-set."
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   domain: atomic
-  inputs: ""
+  inputs: "skill-atomicity-score (optional)"
   outputs: "skill-split-plan"
   live: "repo files"
 ---
@@ -20,6 +20,8 @@ metadata:
 - **House conventions (optional):** the target repo's `AGENTS.md` (or similar) for its domains, verbs and
   artifact layout, and its `catalog.json` for artifact ids that already exist. Without them, use the
   conventions in [references/split-rules.md](references/split-rules.md).
+- `skill-atomicity-score` (optional): `.atomic/artifacts/skill-atomicity-score.md`. Use it only if its
+  Source is the same skill; its evidence is a head start on step 2, not a substitute for reading the skill.
 
 ## Procedure
 

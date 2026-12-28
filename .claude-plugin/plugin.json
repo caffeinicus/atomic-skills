@@ -1,7 +1,7 @@
 {
   "name": "atomic-skills",
   "description": "Optimize your skills to make them more reusable and cheaper. Each atomic skill does one job, loads only what it needs, and hands off through files, so you can chain, inspect and re-run every step.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "caffeinicus", "url": "https://caffeinicus.com" },
   "homepage": "https://caffeinicus.com",
   "repository": "https://github.com/caffeinicus/atomic-skills",

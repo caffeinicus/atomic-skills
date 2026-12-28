@@ -1,7 +1,11 @@
 {
   "generated": "by scripts/build-catalog.mjs — do not edit",
   "artifacts": {
+    "skill-drafts": "atomic-draft-skill-set",
     "skill-split-plan": "atomic-plan-skill-split",
+    "description-review": "atomic-review-skill-description",
+    "skill-library-report": "atomic-scan-skill-library",
+    "skill-atomicity-score": "atomic-score-skill-atomicity",
     "product": "ctx-capture-product",
     "diff-risks": "dev-scan-diff-risks",
     "commit-message": "dev-write-commit-message",
@@ -11,12 +15,58 @@
   },
   "skills": [
     {
-      "name": "atomic-plan-skill-split",
+      "name": "atomic-draft-skill-set",
       "domain": "atomic",
       "version": "0.1.0",
-      "description": "When the user wants to break a big, do-everything skill into smaller single-responsibility skills: 'this skill does too much', 'atomize this skill', 'split up my SKILL.md'. Works on skills from any domain. Writes a split plan and changes no skill files; drafting the new skills is a separate step.",
-      "inputs": [],
+      "description": "When the user has a skill split plan and wants the new skills written: 'draft the new skills', 'write the SKILL.md files from the plan', 'go ahead with the split'. Drafts every proposed SKILL.md into one file for review and touches nothing in skills/. Needs a split plan; to make one see atomic-plan-skill-split.",
+      "inputs": [
+        {
+          "id": "skill-split-plan",
+          "required": true
+        }
+      ],
+      "output": "skill-drafts",
+      "live": "repo files"
+    },
+    {
+      "name": "atomic-plan-skill-split",
+      "domain": "atomic",
+      "version": "0.2.0",
+      "description": "When the user wants to break a big, do-everything skill into smaller single-responsibility skills: 'this skill does too much', 'atomize this skill', 'split up my SKILL.md'. Works on skills from any domain. Writes a split plan and changes no skill files. To grade a skill first see atomic-score-skill-atomicity; to write the new skills see atomic-draft-skill-set.",
+      "inputs": [
+        {
+          "id": "skill-atomicity-score",
+          "required": false
+        }
+      ],
       "output": "skill-split-plan",
+      "live": "repo files"
+    },
+    {
+      "name": "atomic-review-skill-description",
+      "domain": "atomic",
+      "version": "0.1.0",
+      "description": "When the user wants to check whether one skill's description will make it fire on the right prompts: 'will this skill trigger', 'review my skill description', 'why isn't my skill firing', 'does it clash with my other skills'. Tests it against sample prompts and sibling skills and suggests a rewrite. Read-only. For a full grade see atomic-score-skill-atomicity.",
+      "inputs": [],
+      "output": "description-review",
+      "live": "repo files"
+    },
+    {
+      "name": "atomic-scan-skill-library",
+      "domain": "atomic",
+      "version": "0.1.0",
+      "description": "When the user wants a health check of a whole skills folder or plugin: 'audit my skills', 'which skills need cleaning up', 'are any of my skills overlapping'. Flags oversized, multi-job, overlapping and broken skills and ranks what to split first. Read-only. For one skill's grade see atomic-score-skill-atomicity; to plan a split see atomic-plan-skill-split.",
+      "inputs": [],
+      "output": "skill-library-report",
+      "live": "repo files"
+    },
+    {
+      "name": "atomic-score-skill-atomicity",
+      "domain": "atomic",
+      "version": "0.1.0",
+      "description": "When the user wants to know how atomic or single-responsibility one skill is: 'score this skill', 'how atomic is my SKILL.md', 'is this skill doing too much'. Grades it 0-100 against a fixed rubric with evidence and fixes. Run before and after a split to show progress. Read-only. For a whole folder see atomic-scan-skill-library; to plan a split see atomic-plan-skill-split.",
+      "inputs": [],
+      "output": "skill-atomicity-score",
       "live": "repo files"
     },
     {
@@ -86,8 +136,8 @@
     {
       "name": "orchestrate",
       "domain": "core",
-      "version": "0.2.0",
-      "description": "When the user asks for a multi-step marketing or dev outcome (e.g. 'get my landing page headlines from scratch', 'prep this change for commit') rather than a single step. Plans and runs a chain of atomic skills from catalog.json.",
+      "version": "0.3.0",
+      "description": "When the user asks for a multi-step outcome rather than a single step (e.g. 'get my landing page headlines from scratch', 'prep this change for commit', 'atomize my skills library end to end'). Plans and runs a chain of atomic skills from catalog.json.",
       "inputs": [],
       "output": "run-log",
       "live": ""
