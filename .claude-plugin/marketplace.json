@@ -1,0 +1,15 @@
+{
+  "name": "atomic-skills",
+  "owner": { "name": "caffeinicus" },
+  "metadata": {
+    "description": "Single-responsibility skills for marketing and development workflows",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "atomic-skills",
+      "description": "Atomic, chainable skills: each does one job, declares its inputs and outputs, and hands off through files an orchestrator can route",
+      "source": "./"
+    }
+  ]
+}
