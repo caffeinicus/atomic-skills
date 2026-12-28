@@ -9,16 +9,25 @@ reads `catalog.json` and chains them toward a goal.
 ```
 ctx-capture-product ─► product ─► mkt-define-icp ─► icp ─► mkt-write-headlines ─► headlines
 dev-scan-diff-risks ─► diff-risks ─► dev-write-commit-message ─► commit-message
-atomic-plan-skill-split ─► skill-split-plan
+atomic-scan-skill-library ─► skill-library-report
+atomic-score-skill-atomicity ─► skill-atomicity-score ─► atomic-plan-skill-split ─► skill-split-plan ─► atomic-draft-skill-set ─► skill-drafts
 ```
 
 ## Atomize your own skills
 
-Got a skill that does too much? Ask Claude to break it up ("this skill does too much, split it").
-`atomic-plan-skill-split` reads it, finds each separate job, and writes a plan to
-`.atomic/artifacts/skill-split-plan.md`: the smaller skills to create, their inputs and outputs, trigger
-descriptions, the order to chain them, and roughly how much less each run loads. It changes no files, so
-you review the plan before anything is rewritten.
+Big skills load everything on every run and are hard to reuse. These skills find them, break them into
+single-responsibility pieces, and check the result. Ask in plain words; each writes one file to
+`.atomic/artifacts/` and changes nothing else, so you review every step.
+
+| Ask | Skill | You get |
+|-----|-------|---------|
+| "audit my skills folder" | `atomic-scan-skill-library` | every skill rated ok / warn / split, overlaps, broken links, what to fix first |
+| "how atomic is this skill?" | `atomic-score-skill-atomicity` | a 0-100 score with evidence and fixes; rerun after a split to show the gain |
+| "this skill does too much, split it" | `atomic-plan-skill-split` | the smaller skills to create, their inputs, outputs, triggers and chain |
+| "draft the new skills" | `atomic-draft-skill-set` | every new SKILL.md, ready to review and copy into `skills/` |
+| "why isn't my skill firing?" | `atomic-review-skill-description` | test prompts, sibling clashes and a rewritten description |
+
+Or ask for the whole thing ("atomize my skills library") and `orchestrate` chains them.
 
 ## Install (Claude Code)
 

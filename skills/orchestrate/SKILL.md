@@ -1,8 +1,8 @@
 ---
 name: orchestrate
-description: "When the user asks for a multi-step marketing or dev outcome (e.g. 'get my landing page headlines from scratch', 'prep this change for commit') rather than a single step. Plans and runs a chain of atomic skills from catalog.json."
+description: "When the user asks for a multi-step outcome rather than a single step (e.g. 'get my landing page headlines from scratch', 'prep this change for commit', 'atomize my skills library end to end'). Plans and runs a chain of atomic skills from catalog.json."
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   domain: core
   inputs: ""
   outputs: "run-log"
