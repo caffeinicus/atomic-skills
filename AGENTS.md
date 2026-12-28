@@ -25,6 +25,7 @@ This makes every step inspectable, re-runnable on its own, and replaceable.
 | `ctx`  | Capturing shared context other skills depend on |
 | `mkt`  | Marketing |
 | `dev`  | Software development |
+| `atomic` | Skills that analyze, split or improve other skills |
 
 Verbs come from a small fixed set so the orchestrator can reason about them:
 `capture`, `define`, `research`, `draft`, `write`, `review`, `score`, `scan`, `plan`, `summarize`.

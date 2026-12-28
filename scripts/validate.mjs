@@ -4,7 +4,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadSkills, parseInputs } from './lib.mjs';
 
-const DOMAINS = ['ctx', 'mkt', 'dev'];
+const DOMAINS = ['ctx', 'mkt', 'dev', 'atomic'];
 const VERBS = ['capture', 'define', 'research', 'draft', 'write', 'review', 'score', 'scan', 'plan', 'summarize'];
 const CORE = ['orchestrate']; // exempt from domain-verb-object naming
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
