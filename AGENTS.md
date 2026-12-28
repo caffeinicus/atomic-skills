@@ -69,9 +69,31 @@ Keep SKILL.md under ~150 lines. Put depth in `references/` and link it from the 
 skills/<name>/
 ├── SKILL.md         # required
 ├── references/      # optional, loaded on demand
-├── scripts/         # optional
-└── evals/evals.json # trigger + behaviour tests
+└── scripts/         # optional
 ```
+
+## Evals
+
+Evals use the `claude plugin eval` format and live at the repo root, one folder per case:
+
+```
+evals/<skill-name>-<scenario>/
+├── prompt.md        # frontmatter (description, tags, max_turns, allowed_tools) + the user prompt
+├── case.yaml        # only when the case needs starting files: points at fixture.sh
+├── fixture.sh       # seeds .atomic/ files or a git repo with a staged diff
+└── graders/*.md     # tool_used, regex, file_exists, llm
+```
+
+Every skill needs at least one case whose folder starts with its name (the validator enforces this), and
+each case should check two things:
+
+- **Trigger:** a natural prompt (no slash command) fires the skill: a `tool_used` grader on `Skill` with
+  `arm: both`.
+- **Contract:** the artifact exists and holds the key structure (`file_exists`, `regex` with
+  `target: {source: file, path: ...}`), plus the skill's main rule (never invents inputs, never commits,
+  stops on `block`, …). Prefer regex over `llm` graders; they are free and not noisy.
+
+Add a negative case when a new skill could plausibly fire on unrelated prompts.
 
 ## Checks
 
@@ -80,7 +102,14 @@ node scripts/validate.mjs        # frontmatter, naming, contract, dangling input
 node scripts/build-catalog.mjs   # regenerates catalog.json for the orchestrator
 ```
 
-Run both before committing. `catalog.json` is generated: don't edit it by hand.
+Run both before committing. Run evals when a skill or its description changes (costs model usage):
+
+```bash
+claude plugin eval . --scaffold --ablation none --runs 1 \
+  --allow-tools Write Edit "Bash(git diff:*)" "Bash(git log:*)" "Bash(git status:*)" "Bash(mkdir:*)" "Bash(date:*)" "Bash(ls:*)"
+```
+
+Use `--case '<glob>'` to run a subset, and the default `--runs 3` with two arms before a release. `catalog.json` is generated: don't edit it by hand.
 
 ## Versioning
 

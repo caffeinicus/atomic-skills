@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Validates every skill against the contract in AGENTS.md. Exit 1 on any error.
-import { loadSkills, parseInputs } from './lib.mjs';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT, loadSkills, parseInputs } from './lib.mjs';
 
 const DOMAINS = ['ctx', 'mkt', 'dev'];
 const VERBS = ['capture', 'define', 'research', 'draft', 'write', 'review', 'score', 'scan', 'plan', 'summarize'];
@@ -58,6 +60,21 @@ for (const s of skills) {
     if (!inp.id || producers.has(inp.id)) continue;
     (inp.required ? errors : warnings).push(`${s.dir}: input "${inp.id}" is not produced by any skill`);
   }
+}
+
+// Every skill needs at least one eval case: evals/<skill-name>-<scenario>/prompt.md
+const evalsDir = join(ROOT, 'evals');
+const cases = existsSync(evalsDir)
+  ? readdirSync(evalsDir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'results').map((d) => d.name)
+  : [];
+for (const c of cases) {
+  if (!existsSync(join(evalsDir, c, 'prompt.md')) && !existsSync(join(evalsDir, c, 'case.yaml'))) errors.push(`evals/${c}: no prompt.md or case.yaml`);
+  const g = join(evalsDir, c, 'graders');
+  if (!existsSync(g) || readdirSync(g).filter((f) => f.endsWith('.md')).length === 0) errors.push(`evals/${c}: needs at least one grader in graders/`);
+}
+for (const s of skills) {
+  if (s.missing) continue;
+  if (!cases.some((c) => c.startsWith(`${s.dir}-`))) errors.push(`${s.dir}: no eval case (add evals/${s.dir}-<scenario>/)`);
 }
 
 warnings.forEach((w) => console.warn(`warn  ${w}`));

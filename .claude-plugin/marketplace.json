@@ -3,7 +3,7 @@
   "owner": { "name": "caffeinicus" },
   "metadata": {
     "description": "Single-responsibility skills for marketing and development workflows",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "plugins": [
     {

@@ -1,7 +1,7 @@
 {
   "name": "atomic-skills",
   "description": "Single-responsibility skills for marketing and development workflows, designed to be chained by an orchestrator",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": { "name": "caffeinicus" },
   "license": "MIT",
   "skills": "./skills"
