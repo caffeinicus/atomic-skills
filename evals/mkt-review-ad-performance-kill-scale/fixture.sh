@@ -43,5 +43,5 @@ search_trial_brand,30,8000,640,520,26
 search_trial_generic,30,42000,1260,2100,30
 meta_trial_cold,30,150000,1500,1800,40
 meta_trial_retarget,9,12000,300,240,4
-linkedin_demo_cold,30,20000,90,900,2
+linkedin_trial_cold,30,20000,90,900,2
 CSV

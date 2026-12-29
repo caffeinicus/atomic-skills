@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mkt-write-follow-up-sequence-after-lumen
+context:
+  scaffold_script: fixture.sh
