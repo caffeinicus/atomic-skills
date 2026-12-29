@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mkt-plan-ad-channels-small-budget
+context:
+  scaffold_script: fixture.sh
