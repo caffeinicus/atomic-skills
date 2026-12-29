@@ -3,7 +3,7 @@
   "owner": { "name": "caffeinicus", "url": "https://caffeinicus.com" },
   "metadata": {
     "description": "Optimize your skills to make them more reusable and cheaper",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "plugins": [
     {

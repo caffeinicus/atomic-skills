@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mkt-plan-ad-campaign-google
+context:
+  scaffold_script: fixture.sh

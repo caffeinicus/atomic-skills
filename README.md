@@ -2,7 +2,7 @@
 
 **Optimize your skills to make them more reusable and cheaper.**
 
-Single-responsibility skills for marketing, sales, social and development workflows. Each skill does one job, declares
+Single-responsibility skills for marketing, sales, social, paid ads and development workflows. Each skill does one job, declares
 its inputs and its one output artifact, and hands off through files in `.atomic/`. The `orchestrate` skill
 reads `catalog.json` and chains them toward a goal.
 
@@ -11,6 +11,7 @@ ctx-capture-product ─► product ─► mkt-define-icp ─► icp ─► mkt-w
                                               icp ─► mkt-write-objection-responses ─► objection-responses ─► mkt-draft-sales-deck ─► sales-deck
 deal notes ─► mkt-summarize-win-loss ─► win-loss ─► mkt-write-objection-responses
 product + icp ─► mkt-plan-content-pillars ─► content-pillars ─► mkt-plan-social-calendar ─► social-calendar ─► mkt-write-social-posts ─► social-posts
+product + icp ─► mkt-plan-ad-channels ─► ad-channel-plan ─► mkt-plan-ad-campaign ─► ad-campaign-plan ─► mkt-write-ad-copy ─► ad-copy ─► mkt-draft-ad-visual-brief ─► ad-visual-brief
 dev-scan-diff-risks ─► diff-risks ─► dev-write-commit-message ─► commit-message
 atomic-scan-skill-library ─► skill-library-report
 atomic-score-skill-atomicity ─► skill-atomicity-score ─► atomic-plan-skill-split ─► skill-split-plan ─► atomic-draft-skill-set ─► skill-drafts
@@ -60,6 +61,20 @@ stories, and build-in-public posts keep customer names and security details out.
 | "script a 30-second TikTok" | `mkt-draft-short-video-script` | a timed script with a 3-second hook, on-screen text, shots and caption |
 | "post about what I shipped this week" | `mkt-write-build-in-public-post` | posts from your git log, scrubbed of secrets and customer names |
 | "what's working on social?" | `mkt-review-social-performance` | what to keep, stop and test next, from your analytics export |
+
+## Paid ads
+
+Decide whether ads are worth it, build the campaign, write ads to each platform's limits, and judge the
+results. Missing numbers are never estimated: unknown lifetime value is `[NEEDS]`, missing metrics are `MISSING`.
+
+| Ask | Skill | You get |
+|-----|-------|---------|
+| "should we run ads, and where?" | `mkt-plan-ad-channels` | run now or not yet, break-even CPA, budget split, a first test with kill and scale thresholds |
+| "set up our Google Ads campaign" | `mkt-plan-ad-campaign` | campaigns, ad groups, targeting, conversion event, negatives, naming, launch checklist |
+| "write Meta ads with a few angles" | `mkt-write-ad-copy` | 3-5 angles with hypotheses, two variants each, every field within its limit |
+| "Google search ad for 'changelog tool'" | `mkt-write-google-rsa` | 15 headlines ≤30 characters, 4 descriptions ≤90, display paths, pins with reasons |
+| "brief the ad images for my designer" | `mkt-draft-ad-visual-brief` | one brief per angle: sizes, layout, safe zones, overlay text, image prompt |
+| "which campaigns should I kill?" | `mkt-review-ad-performance` | scale, keep, kill, fix or too early per row, CPA diagnosed through the funnel |
 
 ## Install (Claude Code)
 
