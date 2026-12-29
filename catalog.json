@@ -18,13 +18,20 @@
     "short-video-script": "mkt-draft-short-video-script",
     "ad-campaign-plan": "mkt-plan-ad-campaign",
     "ad-channel-plan": "mkt-plan-ad-channels",
+    "competitive-plays": "mkt-plan-competitive-plays",
     "content-pillars": "mkt-plan-content-pillars",
     "sending-setup": "mkt-plan-sending-setup",
     "social-calendar": "mkt-plan-social-calendar",
+    "competitor-funnel": "mkt-research-competitor-funnel",
+    "competitor-signals": "mkt-research-competitor-signals",
+    "competitor-timeline": "mkt-research-competitor-timeline",
     "account-research": "mkt-research-prospect-account",
     "ad-performance": "mkt-review-ad-performance",
+    "competitor-gap": "mkt-review-competitor-gap",
     "outbound-review": "mkt-review-outbound-results",
     "social-performance": "mkt-review-social-performance",
+    "competitor-content": "mkt-summarize-competitor-content",
+    "competitor-reviews": "mkt-summarize-competitor-reviews",
     "win-loss": "mkt-summarize-win-loss",
     "ad-copy": "mkt-write-ad-copy",
     "battle-card": "mkt-write-battle-card",
@@ -306,6 +313,24 @@
       "live": ""
     },
     {
+      "name": "mkt-plan-competitive-plays",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to act on competitor research: 'what should we do about X', 'how do we take share from X', 'competitive plan', 'what can we copy from X'. Plans up to seven ranked plays to copy, counter or avoid, each with evidence, effort and the skill that carries it out. Needs a gap review; to make one see mkt-review-competitor-gap.",
+      "inputs": [
+        {
+          "id": "competitor-gap",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": false
+        }
+      ],
+      "output": "competitive-plays",
+      "live": ""
+    },
+    {
       "name": "mkt-plan-content-pillars",
       "domain": "mkt",
       "version": "0.1.0",
@@ -360,6 +385,33 @@
       "live": ""
     },
     {
+      "name": "mkt-research-competitor-funnel",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to see how a competitor turns visitors into customers: 'walk through X's funnel', 'how does X convert signups', 'what's their onboarding like', 'teardown of X's pricing and signup'. Maps each stage from first touch to paid, with the offer, friction and hooks at each, from sourced observations. One competitor per run. Not for their history (see mkt-research-competitor-timeline).",
+      "inputs": [],
+      "output": "competitor-funnel",
+      "live": "competitor website"
+    },
+    {
+      "name": "mkt-research-competitor-signals",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to know what a competitor is planning or investing in: 'what is X hiring for', 'read their job posts', 'what are X's founders saying', 'where is X heading'. Reads job posts and the team's public posts for themes, labels each conclusion as an inference with its evidence. One competitor per run. Not for customer reviews (see mkt-summarize-competitor-reviews).",
+      "inputs": [],
+      "output": "competitor-signals",
+      "live": "competitor website"
+    },
+    {
+      "name": "mkt-research-competitor-timeline",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to know how a competitor grew and when: 'how did X grow', 'what has X done over the years', 'timeline of X's moves', 'what changed when their traffic jumped'. Builds a dated, sourced log of launches, pricing, funding, hires and channels, set against traffic if supplied. One competitor per run. Not for a one-page sales card (see mkt-write-battle-card).",
+      "inputs": [],
+      "output": "competitor-timeline",
+      "live": "competitor website"
+    },
+    {
       "name": "mkt-research-prospect-account",
       "domain": "mkt",
       "version": "0.1.0",
@@ -393,6 +445,44 @@
         }
       ],
       "output": "ad-performance",
+      "live": ""
+    },
+    {
+      "name": "mkt-review-competitor-gap",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to compare their position with a competitor's: 'where are we weaker than X', 'what is X missing that we have', 'competitive gap analysis', 'where can we beat X'. Compares the competitor research with our product and marketing, sorting each finding into four boxes with evidence. Needs competitor research; see mkt-research-competitor-timeline and its siblings.",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": false
+        },
+        {
+          "id": "competitor-timeline",
+          "required": false
+        },
+        {
+          "id": "competitor-funnel",
+          "required": false
+        },
+        {
+          "id": "competitor-signals",
+          "required": false
+        },
+        {
+          "id": "competitor-reviews",
+          "required": false
+        },
+        {
+          "id": "competitor-content",
+          "required": false
+        }
+      ],
+      "output": "competitor-gap",
       "live": ""
     },
     {
@@ -430,6 +520,24 @@
       ],
       "output": "social-performance",
       "live": ""
+    },
+    {
+      "name": "mkt-summarize-competitor-content",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to understand a competitor's content marketing: 'what content does X publish', 'which of X's posts do well', 'X's blog and SEO strategy', 'what topics does X cover'. Summarizes topics, formats, cadence, lead magnets and what performs, from a list of their content. One competitor per run. Not for planning our own content (see mkt-plan-content-pillars).",
+      "inputs": [],
+      "output": "competitor-content",
+      "live": "competitor website"
+    },
+    {
+      "name": "mkt-summarize-competitor-reviews",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to know what a competitor's customers love and hate: 'what do people complain about with X', 'summarize X's reviews', 'X's weaknesses from G2 or Reddit', 'why do people leave X'. Summarizes praise and complaint themes with counts and quotes. One competitor per run. Not for our own deals (see mkt-summarize-win-loss).",
+      "inputs": [],
+      "output": "competitor-reviews",
+      "live": "review sites"
     },
     {
       "name": "mkt-summarize-win-loss",
@@ -474,7 +582,7 @@
     {
       "name": "mkt-write-battle-card",
       "domain": "mkt",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "When the user wants to win deals against one named competitor: 'battle card for X', 'how do we beat X', 'prospect is also looking at X'. Writes a one-page card: where they win, where we win, questions to ask, their claims and our answers. One competitor per run. Not for general objections (see mkt-write-objection-responses).",
       "inputs": [
         {
@@ -487,6 +595,14 @@
         },
         {
           "id": "objection-responses",
+          "required": false
+        },
+        {
+          "id": "competitor-reviews",
+          "required": false
+        },
+        {
+          "id": "competitor-gap",
           "required": false
         }
       ],
