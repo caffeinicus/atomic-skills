@@ -13,11 +13,17 @@
     "demo-script": "mkt-draft-demo-script",
     "proposal": "mkt-draft-proposal",
     "sales-deck": "mkt-draft-sales-deck",
+    "short-video-script": "mkt-draft-short-video-script",
+    "content-pillars": "mkt-plan-content-pillars",
+    "social-calendar": "mkt-plan-social-calendar",
+    "social-performance": "mkt-review-social-performance",
     "win-loss": "mkt-summarize-win-loss",
     "battle-card": "mkt-write-battle-card",
+    "build-in-public-post": "mkt-write-build-in-public-post",
     "headlines": "mkt-write-headlines",
     "objection-responses": "mkt-write-objection-responses",
     "one-pager": "mkt-write-one-pager",
+    "social-posts": "mkt-write-social-posts",
     "run-log": "orchestrate"
   },
   "skills": [
@@ -189,6 +195,86 @@
       "live": ""
     },
     {
+      "name": "mkt-draft-short-video-script",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants a short-form vertical video: 'TikTok script', 'Reel idea', 'YouTube Short', 'a 30-second video about…'. Drafts a 15-60 second script with a 3-second hook, timed beats, on-screen text, shots and caption. Not for live demos (see mkt-draft-demo-script) or text posts (see mkt-write-social-posts).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": false
+        },
+        {
+          "id": "content-pillars",
+          "required": false
+        }
+      ],
+      "output": "short-video-script",
+      "live": ""
+    },
+    {
+      "name": "mkt-plan-content-pillars",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to decide what to post about on social: 'what should we post about', 'content themes', 'content pillars', 'which platforms should we be on'. Plans 3-5 recurring pillars tied to the buyer's pains, plus platforms, accounts and mix. Not for dated schedules (see mkt-plan-social-calendar) or writing posts (see mkt-write-social-posts).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": true
+        },
+        {
+          "id": "social-performance",
+          "required": false
+        }
+      ],
+      "output": "content-pillars",
+      "live": ""
+    },
+    {
+      "name": "mkt-plan-social-calendar",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants a posting schedule: 'social calendar', 'plan my posts for the next two weeks', 'what do I post each day'. Plans dated slots by platform, pillar, format and topic from the content pillars. Plans only. Not for choosing themes (see mkt-plan-content-pillars) or writing the posts (see mkt-write-social-posts).",
+      "inputs": [
+        {
+          "id": "content-pillars",
+          "required": true
+        },
+        {
+          "id": "product",
+          "required": false
+        }
+      ],
+      "output": "social-calendar",
+      "live": ""
+    },
+    {
+      "name": "mkt-review-social-performance",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to know what's working on social: 'which posts did best', 'review my social analytics', 'what should I post more of', from an export or pasted numbers. Reviews results by pillar, format and hook, and says what to keep, stop and test next. Not for paid ads results or for planning themes (see mkt-plan-content-pillars).",
+      "inputs": [
+        {
+          "id": "content-pillars",
+          "required": false
+        },
+        {
+          "id": "social-calendar",
+          "required": false
+        }
+      ],
+      "output": "social-performance",
+      "live": ""
+    },
+    {
       "name": "mkt-summarize-win-loss",
       "domain": "mkt",
       "version": "0.1.0",
@@ -223,6 +309,20 @@
       ],
       "output": "battle-card",
       "live": "competitor website"
+    },
+    {
+      "name": "mkt-write-build-in-public-post",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to share what they shipped: 'build in public post', 'post about what I shipped this week', 'turn my commits into an update'. Reads recent git history, picks the story users care about, and writes posts without leaking secrets, customer names or internal details. Never commits or pushes. Not for release notes or posts on other topics (see mkt-write-social-posts).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": false
+        }
+      ],
+      "output": "build-in-public-post",
+      "live": "git log"
     },
     {
       "name": "mkt-write-headlines",
@@ -284,6 +384,32 @@
         }
       ],
       "output": "one-pager",
+      "live": ""
+    },
+    {
+      "name": "mkt-write-social-posts",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants social post copy: 'write a LinkedIn post', 'tweet about this', 'turn this blog post into a thread', 'carousel about…', 'write this week's posts'. Writes platform-native posts, threads or carousel slides from a topic, the calendar or a source. Not for video scripts (see mkt-draft-short-video-script) or posts from git commits (see mkt-write-build-in-public-post).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": false
+        },
+        {
+          "id": "content-pillars",
+          "required": false
+        },
+        {
+          "id": "social-calendar",
+          "required": false
+        }
+      ],
+      "output": "social-posts",
       "live": ""
     },
     {

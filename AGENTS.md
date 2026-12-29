@@ -107,7 +107,7 @@ Run both before committing. Run evals when a skill or its description changes (c
 
 ```bash
 claude plugin eval . --scaffold --ablation none --runs 1 \
-  --allow-tools Write Edit "Bash(git diff:*)" "Bash(git log:*)" "Bash(git status:*)" "Bash(mkdir:*)" "Bash(date:*)" "Bash(ls:*)"
+  --allow-tools Write Edit "Bash(git diff:*)" "Bash(git log:*)" "Bash(git show:*)" "Bash(git status:*)" "Bash(mkdir:*)" "Bash(date:*)" "Bash(ls:*)"
 ```
 
 Use `--case '<glob>'` to run a subset, and the default `--runs 3` with two arms before a release. `catalog.json` is generated: don't edit it by hand.
