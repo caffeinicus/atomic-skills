@@ -2,12 +2,14 @@
 
 **Optimize your skills to make them more reusable and cheaper.**
 
-Single-responsibility skills for marketing and development workflows. Each skill does one job, declares
+Single-responsibility skills for marketing, sales and development workflows. Each skill does one job, declares
 its inputs and its one output artifact, and hands off through files in `.atomic/`. The `orchestrate` skill
 reads `catalog.json` and chains them toward a goal.
 
 ```
 ctx-capture-product ─► product ─► mkt-define-icp ─► icp ─► mkt-write-headlines ─► headlines
+                                              icp ─► mkt-write-objection-responses ─► objection-responses ─► mkt-draft-sales-deck ─► sales-deck
+deal notes ─► mkt-summarize-win-loss ─► win-loss ─► mkt-write-objection-responses
 dev-scan-diff-risks ─► diff-risks ─► dev-write-commit-message ─► commit-message
 atomic-scan-skill-library ─► skill-library-report
 atomic-score-skill-atomicity ─► skill-atomicity-score ─► atomic-plan-skill-split ─► skill-split-plan ─► atomic-draft-skill-set ─► skill-drafts
@@ -28,6 +30,21 @@ single-responsibility pieces, and check the result. Ask in plain words; each wri
 | "why isn't my skill firing?" | `atomic-review-skill-description` | test prompts, sibling clashes and a rewritten description |
 
 Or ask for the whole thing ("atomize my skills library") and `orchestrate` chains them.
+
+## Sales enablement
+
+Every sales asset as its own skill, all reading the same `product` and `icp` so reps hear one story.
+None of them invents proof: missing numbers, quotes, prices and names come back as `[NEEDS: …]`.
+
+| Ask | Skill | You get |
+|-----|-------|---------|
+| "what do we say when they object?" | `mkt-write-objection-responses` | a 20-second answer, proof and follow-up question per objection |
+| "how do we beat X?" | `mkt-write-battle-card` | a fair one-page card: where they win, where we win, questions to ask |
+| "something my champion can forward" | `mkt-write-one-pager` | a ~250-word leave-behind for the person who signs off |
+| "slides for first calls" | `mkt-draft-sales-deck` | a slide-by-slide outline with claim headlines and speaker notes |
+| "what should I show on the demo?" | `mkt-draft-demo-script` | up to three timed, pain-based scenes with clicks and lines |
+| "write a proposal for Acme" | `mkt-draft-proposal` | scope, outcomes, timeline, investment and next steps for one deal |
+| "why are we losing deals?" | `mkt-summarize-win-loss` | themes with counts and quotes, each routed to the skill that fixes it |
 
 ## Install (Claude Code)
 

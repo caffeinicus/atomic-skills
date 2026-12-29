@@ -10,7 +10,14 @@
     "diff-risks": "dev-scan-diff-risks",
     "commit-message": "dev-write-commit-message",
     "icp": "mkt-define-icp",
+    "demo-script": "mkt-draft-demo-script",
+    "proposal": "mkt-draft-proposal",
+    "sales-deck": "mkt-draft-sales-deck",
+    "win-loss": "mkt-summarize-win-loss",
+    "battle-card": "mkt-write-battle-card",
     "headlines": "mkt-write-headlines",
+    "objection-responses": "mkt-write-objection-responses",
+    "one-pager": "mkt-write-one-pager",
     "run-log": "orchestrate"
   },
   "skills": [
@@ -116,6 +123,108 @@
       "live": ""
     },
     {
+      "name": "mkt-draft-demo-script",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to plan a live product demo: 'demo script', 'what should I show on the demo call', 'talk track for a 30-minute demo'. Drafts up to three timed scenes, each built around a buyer pain, with clicks, lines and check-in questions. Not for slides (see mkt-draft-sales-deck) or recorded product videos.",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": true
+        },
+        {
+          "id": "objection-responses",
+          "required": false
+        }
+      ],
+      "output": "demo-script",
+      "live": ""
+    },
+    {
+      "name": "mkt-draft-proposal",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants a proposal for one specific deal: 'write a proposal for Acme', 'scope and pricing doc for this client', 'send them a quote with the plan'. Drafts scope, outcomes, timeline, investment options and next steps from the deal facts the user gives. Never invents prices or terms. Not for a generic leave-behind (see mkt-write-one-pager).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": false
+        }
+      ],
+      "output": "proposal",
+      "live": ""
+    },
+    {
+      "name": "mkt-draft-sales-deck",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants a sales or pitch deck for buyers: 'sales deck', 'slides for a first call', 'pitch deck for prospects'. Drafts a slide-by-slide outline with claim headlines, bullets, visual ideas and speaker notes, not designed slides. Not for investor decks, a leave-behind (see mkt-write-one-pager) or a live demo (see mkt-draft-demo-script).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": true
+        },
+        {
+          "id": "objection-responses",
+          "required": false
+        },
+        {
+          "id": "battle-card",
+          "required": false
+        }
+      ],
+      "output": "sales-deck",
+      "live": ""
+    },
+    {
+      "name": "mkt-summarize-win-loss",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to learn from closed deals: 'why are we losing deals', 'win-loss analysis', 'what do our wins have in common', from call notes, CRM exports or surveys. Summarizes themes with counts and buyer quotes, and routes each finding to the skill that should act on it. Not for writing the answers (see mkt-write-objection-responses).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": false
+        }
+      ],
+      "output": "win-loss",
+      "live": ""
+    },
+    {
+      "name": "mkt-write-battle-card",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to win deals against one named competitor: 'battle card for X', 'how do we beat X', 'prospect is also looking at X'. Writes a one-page card: where they win, where we win, questions to ask, their claims and our answers. One competitor per run. Not for general objections (see mkt-write-objection-responses).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": false
+        },
+        {
+          "id": "objection-responses",
+          "required": false
+        }
+      ],
+      "output": "battle-card",
+      "live": "competitor website"
+    },
+    {
       "name": "mkt-write-headlines",
       "domain": "mkt",
       "version": "0.1.0",
@@ -131,6 +240,50 @@
         }
       ],
       "output": "headlines",
+      "live": ""
+    },
+    {
+      "name": "mkt-write-objection-responses",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants answers to the pushback buyers give: 'how do we handle objections', 'prospects say it's too expensive', 'what should reps say when…'. Writes a short spoken response, proof and follow-up question per objection. Not for a competitor-specific card (see mkt-write-battle-card).",
+      "inputs": [
+        {
+          "id": "icp",
+          "required": true
+        },
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "win-loss",
+          "required": false
+        }
+      ],
+      "output": "objection-responses",
+      "live": ""
+    },
+    {
+      "name": "mkt-write-one-pager",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants a one-page leave-behind or sales sheet: 'one-pager', 'something my champion can forward to their boss', 'a PDF to send after the call'. Writes about 250 words for the person the champion forwards it to. Not for slides (see mkt-draft-sales-deck) or a priced deal document (see mkt-draft-proposal).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": true
+        },
+        {
+          "id": "objection-responses",
+          "required": false
+        }
+      ],
+      "output": "one-pager",
       "live": ""
     },
     {
