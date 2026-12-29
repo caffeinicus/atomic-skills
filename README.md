@@ -2,7 +2,7 @@
 
 **Optimize your skills to make them more reusable and cheaper.**
 
-Single-responsibility skills for marketing, sales and development workflows. Each skill does one job, declares
+Single-responsibility skills for marketing, sales, social and development workflows. Each skill does one job, declares
 its inputs and its one output artifact, and hands off through files in `.atomic/`. The `orchestrate` skill
 reads `catalog.json` and chains them toward a goal.
 
@@ -10,6 +10,7 @@ reads `catalog.json` and chains them toward a goal.
 ctx-capture-product ─► product ─► mkt-define-icp ─► icp ─► mkt-write-headlines ─► headlines
                                               icp ─► mkt-write-objection-responses ─► objection-responses ─► mkt-draft-sales-deck ─► sales-deck
 deal notes ─► mkt-summarize-win-loss ─► win-loss ─► mkt-write-objection-responses
+product + icp ─► mkt-plan-content-pillars ─► content-pillars ─► mkt-plan-social-calendar ─► social-calendar ─► mkt-write-social-posts ─► social-posts
 dev-scan-diff-risks ─► diff-risks ─► dev-write-commit-message ─► commit-message
 atomic-scan-skill-library ─► skill-library-report
 atomic-score-skill-atomicity ─► skill-atomicity-score ─► atomic-plan-skill-split ─► skill-split-plan ─► atomic-draft-skill-set ─► skill-drafts
@@ -45,6 +46,20 @@ None of them invents proof: missing numbers, quotes, prices and names come back 
 | "what should I show on the demo?" | `mkt-draft-demo-script` | up to three timed, pain-based scenes with clicks and lines |
 | "write a proposal for Acme" | `mkt-draft-proposal` | scope, outcomes, timeline, investment and next steps for one deal |
 | "why are we losing deals?" | `mkt-summarize-win-loss` | themes with counts and quotes, each routed to the skill that fixes it |
+
+## Social
+
+Plan what to post, write it for each platform, and learn from the results. Posts never invent stats or
+stories, and build-in-public posts keep customer names and security details out.
+
+| Ask | Skill | You get |
+|-----|-------|---------|
+| "what should we post about?" | `mkt-plan-content-pillars` | 3-5 pillars tied to buyer pains, platforms to use and skip, a cadence you can keep |
+| "plan my posts for the next two weeks" | `mkt-plan-social-calendar` | dated slots by platform, pillar, format and topic |
+| "write a LinkedIn post about…" | `mkt-write-social-posts` | platform-native posts, threads or carousels with hook options and character counts |
+| "script a 30-second TikTok" | `mkt-draft-short-video-script` | a timed script with a 3-second hook, on-screen text, shots and caption |
+| "post about what I shipped this week" | `mkt-write-build-in-public-post` | posts from your git log, scrubbed of secrets and customer names |
+| "what's working on social?" | `mkt-review-social-performance` | what to keep, stop and test next, from your analytics export |
 
 ## Install (Claude Code)
 
