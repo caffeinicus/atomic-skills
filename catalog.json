@@ -10,6 +10,7 @@
     "diff-risks": "dev-scan-diff-risks",
     "commit-message": "dev-write-commit-message",
     "icp": "mkt-define-icp",
+    "prospect-signals": "mkt-define-prospect-signals",
     "ad-visual-brief": "mkt-draft-ad-visual-brief",
     "demo-script": "mkt-draft-demo-script",
     "proposal": "mkt-draft-proposal",
@@ -18,17 +19,23 @@
     "ad-campaign-plan": "mkt-plan-ad-campaign",
     "ad-channel-plan": "mkt-plan-ad-channels",
     "content-pillars": "mkt-plan-content-pillars",
+    "sending-setup": "mkt-plan-sending-setup",
     "social-calendar": "mkt-plan-social-calendar",
+    "account-research": "mkt-research-prospect-account",
     "ad-performance": "mkt-review-ad-performance",
+    "outbound-review": "mkt-review-outbound-results",
     "social-performance": "mkt-review-social-performance",
     "win-loss": "mkt-summarize-win-loss",
     "ad-copy": "mkt-write-ad-copy",
     "battle-card": "mkt-write-battle-card",
     "build-in-public-post": "mkt-write-build-in-public-post",
+    "cold-email": "mkt-write-cold-email",
+    "follow-up-sequence": "mkt-write-follow-up-sequence",
     "google-rsa": "mkt-write-google-rsa",
     "headlines": "mkt-write-headlines",
     "objection-responses": "mkt-write-objection-responses",
     "one-pager": "mkt-write-one-pager",
+    "reply-response": "mkt-write-reply-response",
     "social-posts": "mkt-write-social-posts",
     "run-log": "orchestrate"
   },
@@ -132,6 +139,24 @@
         }
       ],
       "output": "icp",
+      "live": ""
+    },
+    {
+      "name": "mkt-define-prospect-signals",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to decide who to reach out to first: 'who should we target for outbound', 'buying signals', 'which prospects to prioritise', 'how do I build a lead list'. Defines observable signals, where to find them, qualifiers, disqualifiers and priority tiers. Not for researching one account (see mkt-research-prospect-account) or writing emails (see mkt-write-cold-email).",
+      "inputs": [
+        {
+          "id": "icp",
+          "required": true
+        },
+        {
+          "id": "product",
+          "required": true
+        }
+      ],
+      "output": "prospect-signals",
       "live": ""
     },
     {
@@ -303,6 +328,20 @@
       "live": ""
     },
     {
+      "name": "mkt-plan-sending-setup",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants cold email to reach the inbox: 'set up domains for cold email', 'why are my emails going to spam', 'SPF DKIM DMARC', 'how many emails can I send a day', 'warm up my inbox'. Plans domains, authentication, warmup, volume caps, list checks, opt-out and legal checks. Not for writing emails (see mkt-write-cold-email).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": false
+        }
+      ],
+      "output": "sending-setup",
+      "live": ""
+    },
+    {
       "name": "mkt-plan-social-calendar",
       "domain": "mkt",
       "version": "0.1.0",
@@ -321,6 +360,24 @@
       "live": ""
     },
     {
+      "name": "mkt-research-prospect-account",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to research one company or person before reaching out: 'research Acme before I email them', 'what should I know about this prospect', 'find a reason to reach out to…'. Writes a sourced brief: signals with dates, why now, who to contact and hooks for personalization. Not for choosing who to target (see mkt-define-prospect-signals).",
+      "inputs": [
+        {
+          "id": "prospect-signals",
+          "required": false
+        },
+        {
+          "id": "icp",
+          "required": false
+        }
+      ],
+      "output": "account-research",
+      "live": "prospect website"
+    },
+    {
       "name": "mkt-review-ad-performance",
       "domain": "mkt",
       "version": "0.1.0",
@@ -336,6 +393,24 @@
         }
       ],
       "output": "ad-performance",
+      "live": ""
+    },
+    {
+      "name": "mkt-review-outbound-results",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants to know how their cold outreach is performing: 'how is my outbound campaign doing', 'review my cold email stats', 'why am I getting no replies', 'which variant is winning'. Reviews bounce, reply, positive reply and meeting rates by variant and segment, with pause rules and sample-size caveats. Not for ads (see mkt-review-ad-performance) or social (see mkt-review-social-performance).",
+      "inputs": [
+        {
+          "id": "cold-email",
+          "required": false
+        },
+        {
+          "id": "sending-setup",
+          "required": false
+        }
+      ],
+      "output": "outbound-review",
       "live": ""
     },
     {
@@ -433,6 +508,54 @@
       "live": "git log"
     },
     {
+      "name": "mkt-write-cold-email",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants a first-touch cold email: 'write a cold email to…', 'outbound email for this prospect', 'cold email template for founders', 'why is nobody replying to my emails'. Writes 2-3 variants under 120 words with a signal-based opener and one low-friction ask. Not for follow-ups (see mkt-write-follow-up-sequence) or replies (see mkt-write-reply-response).",
+      "inputs": [
+        {
+          "id": "icp",
+          "required": true
+        },
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "account-research",
+          "required": false
+        },
+        {
+          "id": "prospect-signals",
+          "required": false
+        }
+      ],
+      "output": "cold-email",
+      "live": ""
+    },
+    {
+      "name": "mkt-write-follow-up-sequence",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user wants the follow-ups after a first cold email: 'write the follow-ups', 'what do I send if they don't reply', 'build an outbound sequence', 'cadence for this campaign'. Writes 3-5 timed follow-ups that each add something new, a closing email and stop rules. Needs the first email; to write it see mkt-write-cold-email.",
+      "inputs": [
+        {
+          "id": "cold-email",
+          "required": true
+        },
+        {
+          "id": "icp",
+          "required": false
+        },
+        {
+          "id": "product",
+          "required": false
+        }
+      ],
+      "output": "follow-up-sequence",
+      "live": ""
+    },
+    {
       "name": "mkt-write-google-rsa",
       "domain": "mkt",
       "version": "0.1.0",
@@ -514,6 +637,28 @@
         }
       ],
       "output": "one-pager",
+      "live": ""
+    },
+    {
+      "name": "mkt-write-reply-response",
+      "domain": "mkt",
+      "version": "0.1.0",
+      "description": "When the user got a reply to outreach and wants to answer it: 'how do I respond to this reply', 'they said not now', 'prospect asked about pricing', 'they want to unsubscribe'. Classifies the reply, drafts a short answer and the next step, and treats opt-outs as removals, not objections. Not for the follow-ups to people who haven't replied (see mkt-write-follow-up-sequence).",
+      "inputs": [
+        {
+          "id": "product",
+          "required": true
+        },
+        {
+          "id": "objection-responses",
+          "required": false
+        },
+        {
+          "id": "cold-email",
+          "required": false
+        }
+      ],
+      "output": "reply-response",
       "live": ""
     },
     {
