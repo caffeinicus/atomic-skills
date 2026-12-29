@@ -2,9 +2,9 @@
 name: mkt-write-battle-card
 description: "When the user wants to win deals against one named competitor: 'battle card for X', 'how do we beat X', 'prospect is also looking at X'. Writes a one-page card: where they win, where we win, questions to ask, their claims and our answers. One competitor per run. Not for general objections (see mkt-write-objection-responses)."
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   domain: mkt
-  inputs: "product (required), icp (optional), objection-responses (optional)"
+  inputs: "product (required), icp (optional), objection-responses (optional), competitor-reviews (optional), competitor-gap (optional)"
   outputs: "battle-card"
   live: "competitor website"
 ---
@@ -19,6 +19,8 @@ metadata:
 - `product`: `.atomic/context/product.md`. If missing, tell the caller to run `ctx-capture-product`.
 - `icp` (optional): `.atomic/artifacts/icp.md`, to tie our strengths to the buyer's pains.
 - `objection-responses` (optional): reuse any competitor-type answers so reps hear one story.
+- `competitor-reviews` and `competitor-gap` (optional): if they cover the same competitor, use their
+  sourced complaints, praise and gap findings for "where they win" and "where we win" instead of re-researching.
 - **Competitor facts:** what the user supplies, plus the competitor's public pages (home, pricing, docs,
   reviews) if you can browse. Cite each fact with its source and date. If you cannot verify a fact,
   write `[NEEDS: …]`; do not state it from memory.

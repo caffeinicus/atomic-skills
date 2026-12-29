@@ -2,7 +2,7 @@
 
 **Optimize your skills to make them more reusable and cheaper.**
 
-Single-responsibility skills for marketing, sales, social, paid ads, outbound and development workflows. Each skill does one job, declares
+Single-responsibility skills for marketing, sales, social, paid ads, outbound, competitor research and development workflows. Each skill does one job, declares
 its inputs and its one output artifact, and hands off through files in `.atomic/`. The `orchestrate` skill
 reads `catalog.json` and chains them toward a goal.
 
@@ -13,6 +13,7 @@ deal notes ─► mkt-summarize-win-loss ─► win-loss ─► mkt-write-object
 product + icp ─► mkt-plan-content-pillars ─► content-pillars ─► mkt-plan-social-calendar ─► social-calendar ─► mkt-write-social-posts ─► social-posts
 product + icp ─► mkt-plan-ad-channels ─► ad-channel-plan ─► mkt-plan-ad-campaign ─► ad-campaign-plan ─► mkt-write-ad-copy ─► ad-copy ─► mkt-draft-ad-visual-brief ─► ad-visual-brief
 icp ─► mkt-define-prospect-signals ─► prospect-signals ─► mkt-research-prospect-account ─► account-research ─► mkt-write-cold-email ─► cold-email ─► mkt-write-follow-up-sequence ─► follow-up-sequence
+competitor sources ─► mkt-research-competitor-timeline / -funnel / -signals, mkt-summarize-competitor-reviews / -content ─► mkt-review-competitor-gap ─► competitor-gap ─► mkt-plan-competitive-plays ─► competitive-plays
 dev-scan-diff-risks ─► diff-risks ─► dev-write-commit-message ─► commit-message
 atomic-scan-skill-library ─► skill-library-report
 atomic-score-skill-atomicity ─► skill-atomicity-score ─► atomic-plan-skill-split ─► skill-split-plan ─► atomic-draft-skill-set ─► skill-drafts
@@ -91,6 +92,24 @@ results. Every personalization line traces to a sourced, dated signal; nothing i
 | "set up domains so we don't land in spam" | `mkt-plan-sending-setup` | secondary domains, SPF/DKIM/DMARC, warmup, daily caps, list checks, opt-out |
 | "how do I answer this reply?" | `mkt-write-reply-response` | the reply classified, a short answer, and the sequence paused or stopped |
 | "how is my outbound doing?" | `mkt-review-outbound-results` | bounce, reply and meeting rates by variant, pause rules, never judged on opens |
+
+## Competitor research
+
+Work out how a competitor grew, how they convert, what they're planning and what their customers think,
+then decide what to do about it. Every claim is labelled observed, reported or inferred, with its
+source; timing is never presented as cause. One competitor per run.
+
+| Ask | Skill | You get |
+|-----|-------|---------|
+| "how did X grow?" | `mkt-research-competitor-timeline` | a dated, sourced log of their moves, set against traffic if you have it |
+| "walk me through X's funnel" | `mkt-research-competitor-funnel` | each stage from first touch to paid, with friction, hooks, strongest and leakiest stage |
+| "what is X investing in?" | `mkt-research-competitor-signals` | themes from job posts and team posts, labelled inferred with confidence |
+| "what do people complain about with X?" | `mkt-summarize-competitor-reviews` | counted complaint and praise themes with verbatim quotes, why people switch |
+| "what content does X publish?" | `mkt-summarize-competitor-content` | topics, formats, cadence, engines like comparison pages, and what they don't cover |
+| "where can we beat X?" | `mkt-review-competitor-gap` | every finding in one of four boxes, weighed by what the buyer cares about |
+| "what should we do about X?" | `mkt-plan-competitive-plays` | up to seven ranked plays to counter, copy, avoid or lead, each routed to a skill |
+
+The battle card (`mkt-write-battle-card`) reuses the reviews and gap research when they exist.
 
 ## Install (Claude Code)
 
